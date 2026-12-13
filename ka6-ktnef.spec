@@ -1,25 +1,24 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	5.94.0
 %define		qtver		5.15.2
 %define		kaname		ktnef
 Summary:	ktnef
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	97c378d380284e9ac5f526fb1791a934
+# Source0-md5:	6b768e7a801891ae81f4d065597feb84
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel >= 5.11.1
 BuildRequires:	Qt6Test-devel >= 5.9.0
 BuildRequires:	Qt6Widgets-devel
 BuildRequires:	gettext-devel
-BuildRequires:	ka6-kcalutils-devel >= %{kdeappsver}
 BuildRequires:	kf6-extra-cmake-modules >= %{kframever}
 BuildRequires:	kf6-kcalendarcore-devel >= %{kframever}
 BuildRequires:	kf6-kcontacts-devel >= %{kframever}
@@ -91,8 +90,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kaname}.lang
 %defattr(644,root,root,755)
-%{_libdir}/libKPim6Tnef.so.*.*
-%ghost %{_libdir}/libKPim6Tnef.so.6
+%{_libdir}/libKPim6Tnef.so.*.*.*
+%ghost %{_libdir}/libKPim6Tnef.so.6.9
 %{_datadir}/qlogging-categories6/ktnef.categories
 %{_datadir}/qlogging-categories6/ktnef.renamecategories
 
